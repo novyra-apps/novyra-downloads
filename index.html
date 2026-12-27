@@ -402,7 +402,7 @@ function layout() {
   var topH = (br && br.height ? br.bottom : 84) + 8;
   var trayH = clamp(h * 0.20, 104, 168);
   var sa = document.getElementById('sa');
-  var safeB = sa ? sa.offsetHeight : 0;
+  var safeB = Math.max(sa ? sa.offsetHeight : 0, 18); // keep the strip clear of the system gesture bar
   var pad = 14, gapTop = 8;
   var availW = w - pad * 2;
   var availH = h - topH - trayH - safeB - pad - gapTop - 6;
@@ -758,30 +758,34 @@ function inPoly(pts, x, y) {
 }
 function trayIndexAt(sx, sy) {
   var t = L.tray;
-  if (sy < t.y) return -1;
+  if (sy < t.y - 10) return -1;
+  var hw = Math.max(L.item * 0.55, 24); // never smaller than a 48px touch target
   var x = L.w - L.gap - S.trayScroll;
   for (var i = 0; i < S.tray.length; i++) {
     var cx = x - L.item / 2;
-    if (Math.abs(sx - cx) < L.item * 0.55) return i;
+    if (Math.abs(sx - cx) < hw) return i;
     x -= (L.item + L.gap);
   }
   return -1;
 }
 
 var zTop = 1;
+var lastPointerType = 'mouse';
 cv.addEventListener('pointerdown', function (e) {
   if (S.screen !== 'play') return;
-  cv.setPointerCapture(e.pointerId);
+  if (e.cancelable) e.preventDefault();
+  try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+  lastPointerType = e.pointerType || 'mouse';
   var p = pos(e);
   if (!S.running && !S.win) { S.running = true; S.t0 = performance.now() - S.elapsed; }
   // tray?
   if (p.y >= L.tray.y) {
     var ti = trayIndexAt(p.x, p.y);
     if (ti >= 0) {
-      S.press = {kind: 'tray', i: ti, x0: p.x, y0: p.y, moved: false, scroll0: S.trayScroll};
+      S.press = {kind: 'tray', i: ti, x0: p.x, y0: p.y, moved: false, t0: performance.now(), scroll0: S.trayScroll};
       return;
     }
-    S.press = {kind: 'trayscroll', x0: p.x, y0: p.y, scroll0: S.trayScroll};
+    S.press = {kind: 'trayscroll', i: -1, x0: p.x, y0: p.y, t0: performance.now(), scroll0: S.trayScroll};
     return;
   }
   // loose piece on board?
@@ -811,25 +815,37 @@ cv.addEventListener('pointermove', function (e) {
     applyView(); cacheDirty = true; return;
   }
   if (pr.kind === 'trayscroll') {
+    var sdy = p.y - pr.y0;
+    // a clear upward pull takes the piece out of the strip, even if the drag began sideways
+    if (sdy < -16 && pr.i >= 0 && S.tray[pr.i]) {
+      liftFromTray(pr.i, p);
+      return;
+    }
     S.trayScroll = clamp(pr.scroll0 + (p.x - pr.x0), 0, trayMax());
     return;
   }
   if (pr.kind === 'tray') {
     var dx = p.x - pr.x0, dy = p.y - pr.y0;
+    var dt = performance.now() - pr.t0;
     if (!pr.moved) {
-      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { pr.kind = 'trayscroll'; pr.x0 = p.x; pr.scroll0 = S.trayScroll; return; }
-      if (dy < -14) {
-        pr.moved = true;
-        var piece = S.tray[pr.i];
-        S.tray.splice(pr.i, 1);
-        S.drag = {p: piece, sx: p.x, sy: p.y - 26, fromTray: true, ts: 1};
-        // ts converts tray scale to board scale: piece drawn at board scale k*1 in drag
-        S.drag.ts = 1;
-        sndPick();
-      }
+      var sideways = Math.abs(dx) > 18 && Math.abs(dy) < 10;
+      var up = dy < -6 || (dt > 200 && Math.abs(dy) > 3 && Math.abs(dy) >= Math.abs(dx));
+      if (up) { liftFromTray(pr.i, p); pr.moved = true; return; }
+      if (sideways) { pr.kind = 'trayscroll'; pr.x0 = p.x; pr.y0 = p.y; pr.scroll0 = S.trayScroll; return; }
     }
   }
 });
+
+function liftFromTray(i, p) {
+  var piece = S.tray[i];
+  if (!piece) return;
+  S.tray.splice(i, 1);
+  S.press = null;
+  S.drag = {p: piece, sx: p.x, sy: p.y - 26, fromTray: true, ts: 1};
+  // ts converts tray scale to board scale: piece drawn at board scale k*1 in drag
+  S.drag.ts = 1;
+  sndPick();
+}
 
 cv.addEventListener('pointerup', function (e) {
   if (S.screen !== 'play') return;
