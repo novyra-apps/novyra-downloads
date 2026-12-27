@@ -796,7 +796,8 @@ function boardPoint(sx, sy) {
 function hitPiece(bx, by) {
   for (var i = S.loose.length - 1; i >= 0; i--) {
     var p = S.loose[i];
-    if (inPoly(p.pts, bx, by)) return p;
+    // pieces sit at (p.x,p.y) but their outline is in image coords centred on (p.cx,p.cy)
+    if (inPoly(p.pts, bx - (p.x - p.cx), by - (p.y - p.cy))) return p;
   }
   return null;
 }
