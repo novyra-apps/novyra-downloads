@@ -110,17 +110,24 @@ button{font-family:inherit;border:0;background:none;color:inherit;padding:0;curs
 /* ---------- play ---------- */
 #play{padding:0}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.pbar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;height:60px;
+.pbar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;right:10px;height:60px;
   border-radius:20px;background:linear-gradient(180deg,#FFFDF9,#FBF4E9);display:flex;align-items:center;
-  gap:8px;padding:0 8px;box-shadow:0 10px 26px rgba(80,60,38,.14),0 0 0 1px rgba(120,96,70,.09)}
+  gap:7px;padding:0 7px;box-shadow:0 10px 26px rgba(80,60,38,.14),0 0 0 1px rgba(120,96,70,.09)}
 .pbar .b{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;
   background:var(--paper2);flex:none}
 .pbar .b.i{background:var(--white);box-shadow:0 3px 9px rgba(80,60,38,.10),0 0 0 1px rgba(120,96,70,.08);position:relative}
 .pbar .pr{display:flex;align-items:center;gap:7px;margin-inline-start:4px}
 .pbar .pr .num{font-size:16px;font-weight:700;direction:ltr}
 .pbar .pr .num span{font-size:12px;opacity:.45;font-weight:600}
-.pbar .tm{font-size:12px;color:var(--ink2);direction:ltr;margin-inline-start:auto;margin-inline-end:6px;
-  font-family:"Noto Sans Arabic",sans-serif;font-weight:600}
+.pbar .tmx{margin-inline-start:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-inline-end:4px;min-width:58px}
+.pbar .tm{font-size:16px;color:var(--terra);direction:ltr;font-weight:800;letter-spacing:.4px;
+  font-family:"Noto Sans Arabic",sans-serif;line-height:1.05}
+.pbar .pr{display:flex;align-items:center;gap:1px;margin:2px 0 0;direction:ltr}
+.pbar .pr .num{font-size:12px;font-weight:700;direction:ltr;color:var(--ink2)}
+.pbar .pr .num span{font-size:10px;opacity:.5;font-weight:600}
+.pbar .b.on{background:var(--teal);box-shadow:0 5px 14px rgba(20,87,79,.32)}
+.pbar .b.on svg{stroke:#FFF9EE}
 .badge{position:absolute;top:-5px;inset-inline-end:-5px;min-width:19px;height:19px;border-radius:10px;
   background:var(--terra);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;
   justify-content:center;padding:0 4px}
@@ -200,29 +207,27 @@ button{font-family:inherit;border:0;background:none;color:inherit;padding:0;curs
       <button class="b" id="pbBack" aria-label="رجوع">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2A31" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
       </button>
-      <div class="pr">
-        <svg width="34" height="34" viewBox="0 0 66 66">
-          <circle cx="33" cy="33" r="27" fill="none" stroke="#EFE4D3" stroke-width="9"/>
-          <circle id="ring" cx="33" cy="33" r="27" fill="none" stroke="#2C7A6D" stroke-width="9" stroke-linecap="round"
-                  stroke-dasharray="169.6" stroke-dashoffset="169.6" transform="rotate(-90 33 33)"/>
-        </svg>
-        <div class="num"><b id="pnum">0</b><span id="ptot">/48</span></div>
-      </div>
-      <div class="tm" id="ptime">0:00</div>
+      <button class="b i" id="pbUndo" aria-label="تراجع">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1F2A31" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a5.5 5.5 0 0 1 0 11h-4"/></svg>
+      </button>
       <button class="b i" id="pbHint" aria-label="تلميح">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1F2A31" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .9 1.6l.1.5h5l.1-.5c.1-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z"/></svg>
         <div class="badge" id="hintN">3</div>
       </button>
-      <button class="b i" id="pbEye" aria-label="معاينة">
+      <button class="b i" id="pbEdges" aria-label="قطع الحواف فقط">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F2A31" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.6" stroke-dasharray="3.2 2.6"/>
+          <path d="M12 8.4v7.2M8.4 12h7.2"/></svg>
+      </button>
+      <button class="b i" id="pbEye" aria-label="معاينة الصورة">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1F2A31" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
       </button>
-      <button class="b i" id="pbSort" aria-label="ترتيب">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1F2A31" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="4" width="7.5" height="7.5" rx="2"/><rect x="13" y="4" width="7.5" height="7.5" rx="2"/>
-          <rect x="4" y="13" width="7.5" height="7.5" rx="2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2"/></svg>
-      </button>
+      <div class="tmx">
+        <div class="tm" id="ptime">0:00</div>
+        <div class="pr"><b id="pnum">0</b><span id="ptot">/48</span></div>
+      </div>
     </div>
   </section>
 
@@ -258,8 +263,8 @@ var CREDITS = window.__CREDITS__ || [];
 var ORDER = ['bursa', 'dunes1', 'dunes2', 'milky1', 'coast1', 'coast2', 'cat1', 'sun1', 'alley1'];
 var CATS = ['الكل', 'مدن', 'طبيعة', 'سماء', 'حيوانات', 'زهور'];
 var COUNTS = [[12, 'سريع', 'مبتدئ'], [24, 'خفيف', 'مبتدئ'], [48, 'متوازن', 'متوسط'],
-              [96, 'تحدٍّ', 'متوسط'], [192, 'صعب', 'خبير'], [400, 'خبير', 'خبير']];
-var GRID = {12: [3, 4], 24: [4, 6], 48: [6, 8], 96: [8, 12], 192: [12, 16], 400: [16, 25]};
+              [96, 'تحدٍّ', 'متوسط'], [100, 'دقيق', 'متوسط'], [192, 'صعب', 'خبير'], [400, 'خبير', 'خبير']];
+var GRID = {12: [3, 4], 24: [4, 6], 48: [6, 8], 96: [8, 12], 100: [10, 10], 192: [12, 16], 400: [16, 25]};
 var PW = 900, PH = 1200;
 
 /* ---------------- storage ---------------- */
@@ -380,13 +385,14 @@ var S = {
   pieces: [], placed: 0, tray: [], loose: [],
   t0: 0, elapsed: 0, running: false,
   hints: 3, drag: null, hint: null, preview: false, previewUntil: 0,
+  edgesOnly: false, previewOn: false, undo: [],
   view: {s: 1, x: 0, y: 0}, trayScroll: 0, win: false, confetti: []
 };
 var L = {w: 0, h: 0, board: {x: 0, y: 0, w: 0, h: 0}, base: {x: 0, y: 0, w: 0, h: 0}, tray: {x: 0, y: 0, w: 0, h: 0}, item: 80, gap: 10};
 
 /* ---------------- canvas ---------------- */
 var cv = $('#cv'), ctx = cv.getContext('2d');
-var cache = document.createElement('canvas'), cctx = cache.getContext('2d');
+var cache = document.createElement('canvas'), cctx = cache.getContext('2d'), cacheQs = 1;
 var dpr = 1, cacheDirty = true, raf = 0;
 
 function resize() {
@@ -445,7 +451,7 @@ function draw() {
   }
   drawTray();
   if (S.drag) drawPiece(S.drag.p, S.drag.sx, S.drag.sy, kk * (S.drag.fromTray ? S.drag.ts : 1), true);
-  if (S.preview || performance.now() < S.previewUntil) drawPreview();
+  if (S.preview || S.previewOn || performance.now() < S.previewUntil) drawPreview();
   drawHintGlow();
   drawConfetti();
 }
@@ -455,6 +461,7 @@ function rebuildCache() {
   cacheDirty = false;
   var b = L.base;
   var qs = Math.min(2.2, Math.max(1, 1800 / Math.max(1, b.w)));
+  cacheQs = qs;
   cache.width = Math.round((b.w + CACHE_PAD * 2) * qs);
   cache.height = Math.round((b.h + CACHE_PAD * 2) * qs);
   cctx.setTransform(qs, 0, 0, qs, 0, 0);
@@ -472,7 +479,7 @@ function rebuildCache() {
   cctx.save();
   cctx.beginPath(); roundRect(cctx, b.x, b.y, b.w, b.h, Math.min(26, b.w * 0.06)); cctx.clip();
   cctx.fillStyle = '#E9DCC6'; cctx.fillRect(b.x, b.y, b.w, b.h);
-  if (S.img) { cctx.globalAlpha = 0.09; cctx.drawImage(S.img, b.x, b.y, b.w, b.h); cctx.globalAlpha = 1; }
+  if (S.img) { cctx.globalAlpha = clamp(0.075 + 0.00028 * S.pieces.length, 0.075, 0.2); cctx.drawImage(S.img, b.x, b.y, b.w, b.h); cctx.globalAlpha = 1; }
   cctx.restore();
   cctx.save();
   cctx.translate(b.x, b.y); cctx.scale(kk, kk);
@@ -497,6 +504,39 @@ function rebuildCache() {
   cctx.beginPath(); roundRect(cctx, b.x, b.y, b.w, b.h, Math.min(26, b.w * 0.06));
   cctx.strokeStyle = 'rgba(90,70,50,.16)'; cctx.lineWidth = 2; cctx.stroke();
   cctx.restore();
+}
+
+function cacheDrawPiece(p) {
+  var b = L.base, kk = b.w / PW;
+  cctx.save();
+  cctx.setTransform(cacheQs, 0, 0, cacheQs, 0, 0);
+  cctx.translate(CACHE_PAD - b.x, CACHE_PAD - b.y);
+  cctx.translate(b.x, b.y); cctx.scale(kk, kk);
+  drawPiece(p, p.cx, p.cy, 1, false, cctx);
+  cctx.restore();
+}
+
+function zoomToggleAt(sx, sy) {
+  var b = L.base;
+  if (S.view.s > 1.01) { S.view.s = 1; S.view.x = 0; S.view.y = 0; }
+  else {
+    var sv = 2.6;
+    var fx = clamp((sx - b.x) / b.w, 0, 1), fy = clamp((sy - b.y) / b.h, 0, 1);
+    S.view.s = sv;
+    S.view.x = b.w * (1 - sv) * (fx - 0.5);
+    S.view.y = b.h * (1 - sv) * (fy - 0.5);
+  }
+  applyView(); cacheDirty = true; buzz(6);
+}
+
+function undoPlace() {
+  var p = S.undo.pop();
+  if (!p) { toast('ما في شي للتراجع عنه'); return; }
+  p.placed = false; p.inTray = true; p.x = p.cx; p.y = p.cy;
+  S.placed = Math.max(0, S.placed - 1);
+  S.tray.unshift(p);
+  S.trayScroll = 0;
+  cacheDirty = true; updateHud(); save(); sndPick(); buzz(8);
 }
 
 function roundRect(c, x, y, w, h, r) {
@@ -525,14 +565,19 @@ function drawPiece(p, sx, sy, sc, shadow, c) {
 }
 
 /* ---------------- tray ---------------- */
+function trayView() {
+  if (!S.edgesOnly) return S.tray;
+  return S.tray.filter(function (p) { return p.edge; });
+}
 function trayTotal() {
-  var n = S.tray.length;
+  var n = trayView().length;
   return n * (L.item + L.gap) + L.gap;
 }
 function trayMax() { return Math.max(0, trayTotal() - L.w); }
 
 function drawTray() {
   var t = L.tray;
+  var list = trayView();
   // shelf
   ctx.save();
   ctx.shadowColor = 'rgba(107,85,57,.22)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = -8;
@@ -558,7 +603,8 @@ function drawTray() {
   ctx.fillStyle = 'rgba(90,104,111,.85)';
   ctx.font = '600 12px "Noto Sans Arabic",sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillText('\u200F' + S.tray.length + ' قطعة متبقية', L.w - 16, t.y + 17);
+  var lbl = S.edgesOnly ? (list.length + ' قطعة حواف من ' + S.tray.length) : (S.tray.length + ' قطعة متبقية');
+  ctx.fillText('\u200F' + lbl, L.w - 16, t.y + 17);
   ctx.restore();
 
   var kk = k();
@@ -566,8 +612,8 @@ function drawTray() {
   ctx.save();
   ctx.beginPath(); ctx.rect(0, t.y + 4, L.w, t.h - 4); ctx.clip();
   var x = L.w - L.gap - S.trayScroll; // RTL: first item on the right
-  for (var i = 0; i < S.tray.length; i++) {
-    var p = S.tray[i];
+  for (var i = 0; i < list.length; i++) {
+    var p = list[i];
     var cx = x - L.item / 2;
     x -= (L.item + L.gap);
     if (x > L.w + 20 || cx < -L.item) continue;
@@ -589,7 +635,7 @@ function drawTray() {
   var fg2 = ctx.createLinearGradient(L.w, 0, L.w - 46, 0);
   fg2.addColorStop(0, 'rgba(255,252,247,.95)'); fg2.addColorStop(1, 'rgba(255,252,247,0)');
   ctx.fillStyle = fg2; ctx.fillRect(L.w - 46, t.y + 2, 46, t.h - 2);
-  if (S.tray.length && trayMax() > 4) {
+  if (trayView().length && trayMax() > 4) {
     ctx.fillStyle = 'rgba(90,104,111,.35)';
     var pw = L.w * (L.w / trayTotal());
     var px = (L.w - pw) * (S.trayScroll / trayMax());
@@ -645,7 +691,10 @@ function startGame(photoKey, count, restore) {
   S.cols = gr[0]; S.rows = gr[1];
   S.pieces = buildPieces(S.cols, S.rows, count * 31 + photoKey.length * 7);
   S.placed = 0; S.loose = []; S.tray = []; S.trayScroll = 0; S.win = false;
-  S.view = {s: 1, x: 0, y: 0}; S.hints = 3; S.hint = null;
+  S.view = {s: 1, x: 0, y: 0}; S.hints = 3; S.hint = null; S.undo = [];
+  S.edgesOnly = false; S.previewOn = false;
+  if ($('#pbEdges')) $('#pbEdges').classList.remove('on');
+  if ($('#pbEye')) $('#pbEye').classList.remove('on');
   S.elapsed = 0; S.t0 = 0; S.running = false;
   S.confetti = [];
 
@@ -689,7 +738,7 @@ function updateHud() {
   $('#ptot').textContent = '/' + tot;
   var ring = $('#ring');
   var frac = tot ? S.placed / tot : 0;
-  ring.setAttribute('stroke-dashoffset', (169.6 * (1 - frac)).toFixed(1));
+  if (ring) ring.setAttribute('stroke-dashoffset', (169.6 * (1 - frac)).toFixed(1));
   $('#hintN').textContent = S.hints;
   updateTime();
 }
@@ -699,7 +748,10 @@ function placePiece(p) {
   var ti = S.tray.indexOf(p); if (ti >= 0) S.tray.splice(ti, 1);
   var li = S.loose.indexOf(p); if (li >= 0) S.loose.splice(li, 1);
   S.placed++;
-  cacheDirty = true; updateHud(); save();
+  S.undo.push(p);
+  if (S.undo.length > 40) S.undo.shift();
+  cacheDrawPiece(p);
+  updateHud(); save();
   sndSnap(); buzz(10);
   if (S.placed === S.pieces.length) winGame();
 }
@@ -760,8 +812,9 @@ function trayIndexAt(sx, sy) {
   var t = L.tray;
   if (sy < t.y - 10) return -1;
   var hw = Math.max(L.item * 0.55, 24); // never smaller than a 48px touch target
+  var list = trayView();
   var x = L.w - L.gap - S.trayScroll;
-  for (var i = 0; i < S.tray.length; i++) {
+  for (var i = 0; i < list.length; i++) {
     var cx = x - L.item / 2;
     if (Math.abs(sx - cx) < hw) return i;
     x -= (L.item + L.gap);
@@ -782,7 +835,7 @@ cv.addEventListener('pointerdown', function (e) {
   if (p.y >= L.tray.y) {
     var ti = trayIndexAt(p.x, p.y);
     if (ti >= 0) {
-      S.press = {kind: 'tray', i: ti, x0: p.x, y0: p.y, moved: false, t0: performance.now(), scroll0: S.trayScroll};
+      S.press = {kind: 'tray', piece: trayView()[ti], i: ti, x0: p.x, y0: p.y, moved: false, t0: performance.now(), scroll0: S.trayScroll};
       return;
     }
     S.press = {kind: 'trayscroll', i: -1, x0: p.x, y0: p.y, t0: performance.now(), scroll0: S.trayScroll};
@@ -800,7 +853,7 @@ cv.addEventListener('pointerdown', function (e) {
     return;
   }
   // pan
-  S.press = {kind: 'pan', x0: p.x, y0: p.y, vx: S.view.x, vy: S.view.y};
+  S.press = {kind: 'pan', x0: p.x, y0: p.y, vx: S.view.x, vy: S.view.y, t0: performance.now()};
 });
 
 cv.addEventListener('pointermove', function (e) {
@@ -817,8 +870,8 @@ cv.addEventListener('pointermove', function (e) {
   if (pr.kind === 'trayscroll') {
     var sdy = p.y - pr.y0;
     // a clear upward pull takes the piece out of the strip, even if the drag began sideways
-    if (sdy < -16 && pr.i >= 0 && S.tray[pr.i]) {
-      liftFromTray(pr.i, p);
+    if (sdy < -16 && pr.piece) {
+      liftFromTray(pr.piece, p);
       return;
     }
     S.trayScroll = clamp(pr.scroll0 + (p.x - pr.x0), 0, trayMax());
@@ -830,15 +883,15 @@ cv.addEventListener('pointermove', function (e) {
     if (!pr.moved) {
       var sideways = Math.abs(dx) > 18 && Math.abs(dy) < 10;
       var up = dy < -6 || (dt > 200 && Math.abs(dy) > 3 && Math.abs(dy) >= Math.abs(dx));
-      if (up) { liftFromTray(pr.i, p); pr.moved = true; return; }
+      if (up) { liftFromTray(pr.piece, p); pr.moved = true; return; }
       if (sideways) { pr.kind = 'trayscroll'; pr.x0 = p.x; pr.y0 = p.y; pr.scroll0 = S.trayScroll; return; }
     }
   }
 });
 
-function liftFromTray(i, p) {
-  var piece = S.tray[i];
-  if (!piece) return;
+function liftFromTray(piece, p) {
+  var i = S.tray.indexOf(piece);
+  if (i < 0) return;
   S.tray.splice(i, 1);
   S.press = null;
   S.drag = {p: piece, sx: p.x, sy: p.y - 26, fromTray: true, ts: 1};
@@ -873,6 +926,12 @@ cv.addEventListener('pointerup', function (e) {
     cacheDirty = true;
     return;
   }
+  if (S.press && S.press.kind === 'pan') {
+    var pr2 = S.press;
+    if (performance.now() - pr2.t0 < 320 && Math.abs(p.x - pr2.x0) + Math.abs(p.y - pr2.y0) < 12) {
+      S.press = null; zoomToggleAt(p.x, p.y); return;
+    }
+  }
   S.press = null;
 });
 
@@ -897,7 +956,7 @@ cv.addEventListener('touchmove', function (e) {
   if (!pinch || e.touches.length !== 2) return;
   var a = e.touches[0], b = e.touches[1];
   var d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
-  S.view.s = clamp(pinch.s * (d / pinch.d), 1, 4);
+  S.view.s = clamp(pinch.s * (d / pinch.d), 1, 6);
   if (S.view.s <= 1.02) { S.view.s = 1; S.view.x = 0; S.view.y = 0; }
   applyView(); cacheDirty = true;
 }, {passive: true});
@@ -1004,7 +1063,7 @@ function closeSheet() { $('#sheet').classList.remove('on'); }
 function renderSheet() {
   var tier = sheetCount <= 24 ? 'مبتدئ' : sheetCount <= 96 ? 'متوسط' : 'خبير';
   var rec = store.get('bz.rec.' + sheetKey, 0);
-  var mins = {12: '5 دقايق', 24: '10 دقايق', 48: '20 دقيقة', 96: '40 دقيقة', 192: 'ساعة ونص', 400: '3 ساعات'};
+  var mins = {12: '5 دقايق', 24: '10 دقايق', 48: '20 دقيقة', 96: '40 دقيقة', 100: '45 دقيقة', 192: 'ساعة ونص', 400: '3 ساعات'};
   var html = '<div class="grab"></div><div class="sh-h"><div><div class="tt">عدد القطع</div>' +
     '<div class="ss">اختر الصعوبة قبل ما تبدأ</div></div>' +
     '<div style="flex:1"></div><button class="iconbtn" id="shClose" style="width:40px;height:40px;border-radius:13px">' +
@@ -1149,7 +1208,8 @@ $('#pbHint').onclick = function () {
   var p = un[Math.floor(Math.random() * un.length)];
   S.hints--; updateHud();
   S.hint = {p: p, until: performance.now() + 3200};
-  var idx = S.tray.indexOf(p);
+  var idx = trayView().indexOf(p);
+  if (idx < 0 && S.edgesOnly) { S.edgesOnly = false; $('#pbEdges').classList.remove('on'); idx = S.tray.indexOf(p); }
   if (idx >= 0) {
     var x = idx * (L.item + L.gap);
     S.trayScroll = clamp(x - L.w / 2 + L.item / 2, 0, trayMax());
@@ -1159,13 +1219,19 @@ $('#pbHint').onclick = function () {
 $('#pbEye').onpointerdown = function () { S.preview = true; };
 $('#pbEye').onpointerup = function () { S.preview = false; };
 $('#pbEye').onpointerleave = function () { S.preview = false; };
-$('#pbEye').onclick = function () { S.previewUntil = performance.now() + 1600; };
-$('#pbSort').onclick = function () {
-  var edges = S.tray.filter(function (p) { return p.edge; });
-  var inner = S.tray.filter(function (p) { return !p.edge; });
-  S.tray = edges.concat(inner);
+$('#pbEye').onclick = function () {
+  S.previewOn = !S.previewOn;
+  this.classList.toggle('on', S.previewOn);
+  S.preview = false;
+};
+$('#pbUndo').onclick = undoPlace;
+$('#pbEdges').onclick = function () {
+  S.edgesOnly = !S.edgesOnly;
+  this.classList.toggle('on', S.edgesOnly);
   S.trayScroll = 0;
-  toast('ترتّبت القطع: الحواف أولاً');
+  var n = trayView().length;
+  toast(S.edgesOnly ? ('قطع الحواف فقط — ' + n + ' قطعة') : ('كل القطع — ' + n + ' قطعة'));
+  buzz(8);
 };
 $('#btnSettings').onclick = openSettings;
 $('#setBack').onclick = openHome;
